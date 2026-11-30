@@ -396,7 +396,7 @@ TilePlayer:
 TilePowerUp:
 
 	; placeholder while figuring out colors
-    mov eax, 0Ah
+    mov eax, 0Bh
 	jmp TileDraw
 
 TileBomb:

@@ -697,10 +697,10 @@ DestroyBlock:
 
 	; Generates a random number between 0 and 200 to determine if the destroyed block will drop a power-up
 	push eax
-	mov eax, 200
+	mov eax, 100
 	call RandomRange
-	; 0.5% chance of revealing a power up
-	cmp eax, 198
+	; 1% chance of revealing a power up
+	cmp eax, 98
 	pop eax
 	jg RevealPowerUp
 	; Otherwise, Replaces destroyed block with an empty space
