@@ -202,6 +202,9 @@ Victory:
     mov dl, 55
     call GoToXY
 
+    add score, 250
+    mov eax, remainingTime
+    add score, ax
 
     mov edx, OFFSET victoryMessage
     call WriteString
