@@ -17,6 +17,8 @@ timerMessage BYTE "Time: ", 0
 ; Score message
 scoreMessage BYTE "Score: ", 0
 
+; High Score Message
+highScoreMessage BYTE "High Score: ", 0
 
 ; End game messages
 gameOverMessage BYTE "GAME OVER!", 0
@@ -39,11 +41,13 @@ map BYTE (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 
 ; Keeps track of the Player's score
 score WORD 0
+highScore WORD 0
 
 ; Indicates whether the game has ended
 finish BYTE 0
 
 ; Keeps track of if the player has a power up
+; NOTE: I want powers to last 15 seconds, I plan on making that change later
 power BYTE 0
 
 .code
@@ -203,6 +207,13 @@ GameEnd:
     mov dl, 55
     call GoToXY
 
+    ; Reset score to 0 upon losing
+    cmp score, highScore
+    jl reset
+    mov highScore, score
+
+    reset:
+    mov score, 0
     
     mov edx, OFFSET gameOverMessage
     call WriteString
