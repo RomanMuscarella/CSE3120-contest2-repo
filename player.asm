@@ -818,6 +818,23 @@ Explode PROC
 	imul eax, MAP_WIDTH
 	movzx ebx, bombX
 	add eax, ebx
+
+	
+	; Check tile bottom right of bomb
+	movzx eax, bombX
+	inc eax
+	movzx ebx, bombY
+	inc ebx
+
+	INVOKE ExplodeTile, eax, ebx
+
+
+	; Caclulates the bomb pos
+	movzx eax, bombY
+	imul eax, MAP_WIDTH
+	movzx ebx, bombX
+	add eax, ebx
+
 	RemoveBomb:
 	; Removes bomb from map
 	INVOKE UpdateTile, eax, EMPTY
