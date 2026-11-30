@@ -90,6 +90,18 @@ Begin:
     call GetMseconds
     mov gameStartTime, eax
 
+    mov dh,1
+    mov dl, 82
+    call GoToXY
+
+    mov edx, OFFSET highScoreMessage
+    call WriteString
+
+    movzx eax, highScore
+    call WriteDec
+    mov al, ' '
+    call WriteChar
+
 Game:
 
     ; Reads the player input
@@ -208,9 +220,11 @@ GameEnd:
     call GoToXY
 
     ; Reset score to 0 upon losing
-    cmp score, highScore
+    mov ax, highScore
+    mov bx, score
+    cmp score, ax
     jl reset
-    mov highScore, score
+    mov highScore, bx
 
     reset:
     mov score, 0
