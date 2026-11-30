@@ -365,6 +365,8 @@ DrawSingleTile PROC, tileX:DWORD, tileY:DWORD, tileChar:DWORD
 	cmp tileChar, SPECIAL_BLOCK
 	je TileSpecialBlock
 
+	cmp tileChar, BLAST
+	je TileBlast
 
 	cmp tileChar, EXIT_TILE
 	je TileExit
@@ -402,6 +404,10 @@ TilePowerUp:
 TileBomb:
 
 
+	mov eax, 00h
+	jmp TileDraw
+
+TileBlast:
 	mov eax, 0Ch
 	jmp TileDraw
 

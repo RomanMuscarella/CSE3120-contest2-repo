@@ -17,6 +17,7 @@ EXIT_TILE EQU 'X'
 EMPTY EQU '.'
 PLAYER EQU 'P'
 POWER_UP EQU 'U'
+BLAST EQU 'C'
 
 ; Shared variables
 EXTERNDEF xPos : BYTE

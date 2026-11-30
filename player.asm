@@ -730,6 +730,9 @@ DestroyBlock:
 	add score,10
 
 	; Updates block appearance on the screen
+	INVOKE DrawSingleTile, blastX, blastY, BLAST
+	mov eax, 100
+	call Delay
 	INVOKE DrawSingleTile, blastX, blastY, EMPTY
 	jmp ExplodeDone
 
