@@ -130,6 +130,9 @@ Up:
 	cmp dl, 'B'
 	je Invalid
 
+	cmp dl, POWER_UP
+	mov power, 1
+	je ContinueMoveUp
 
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
@@ -214,6 +217,9 @@ Left:
 	cmp dl, 'B'
 	je Invalid
 
+	cmp dl, POWER_UP
+	mov power, 1
+	je ContinueMoveLeft
 
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
@@ -295,6 +301,10 @@ Down:
 	cmp dl, 'B'
 	je Invalid
 
+	cmp dl, POWER_UP
+	mov power, 1
+	je ContinueMoveDown
+
 
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
@@ -375,6 +385,9 @@ Right:
 	cmp dl, 'B'
 	je Invalid
 
+	cmp dl, POWER_UP
+	mov power, 1
+	je ContinueMoveRight
 
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE

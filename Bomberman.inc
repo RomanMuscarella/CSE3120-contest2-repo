@@ -24,6 +24,7 @@ EXTERNDEF yPos : BYTE
 EXTERNDEF map : BYTE
 EXTERNDEF finish : BYTE
 EXTERNDEF score : WORD
+EXTERNDEF power : BYTE
 
 ; Procedures used by multiple files
 GenMap PROTO

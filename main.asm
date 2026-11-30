@@ -43,6 +43,9 @@ score WORD 0
 ; Indicates whether the game has ended
 finish BYTE 0
 
+; Keeps track of if the player has a power up
+power BYTE 0
+
 .code
 
 main PROC
