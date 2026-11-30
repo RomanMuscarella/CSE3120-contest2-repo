@@ -131,9 +131,11 @@ Up:
 	je Invalid
 
 	cmp dl, POWER_UP
+	jne finishCheckUp
 	mov power, 1
 	je ContinueMoveUp
 
+	finishCheckUp:
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
 	jne ContinueMoveUp
@@ -218,9 +220,11 @@ Left:
 	je Invalid
 
 	cmp dl, POWER_UP
+	jne finishCheckLeft
 	mov power, 1
 	je ContinueMoveLeft
 
+	finishCheckLeft:
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
 	jne ContinueMoveLeft
@@ -302,10 +306,11 @@ Down:
 	je Invalid
 
 	cmp dl, POWER_UP
+	jne finishCheckDown
 	mov power, 1
 	je ContinueMoveDown
 
-
+	finishCheckDown:
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
 	jne ContinueMoveDown
@@ -386,9 +391,11 @@ Right:
 	je Invalid
 
 	cmp dl, POWER_UP
+	jne finishCheckRight
 	mov power, 1
 	je ContinueMoveRight
 
+	finishCheckRight:
 	; Check whether the player has reached the exit
 	cmp dl, EXIT_TILE
 	jne ContinueMoveRight
@@ -801,6 +808,8 @@ Explode PROC
 	movzx ebx, bombX
 	add eax, ebx
 
+
+	; Checks if the user has a power-up, if not, jumps to the regular code, otherwise does four more explosion checks
 	cmp power,1
 	jne RemoveBomb
 
