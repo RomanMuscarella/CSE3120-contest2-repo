@@ -883,15 +883,27 @@ Explode PROC
 
 	; There's probably a better way of doing this, this code adds extra points for destroy more blocks with a single bomb
 	cmp blocksDestroyed, 1
-	; jbe RemoveBomb
+	jbe RemoveBomb
 	cmp blocksDestroyed, 2
-	; je twoDestroyed
+	je twoDestroyed
 	cmp blocksDestroyed, 3
-	; je threeDestroyed
+	je threeDestroyed
 	cmp blocksDestroyed, 4
-	; je fourDestroyed
+	je fourDestroyed
 	cmp blocksDestroyed, 5
-	; je fiveDestroyed
+	je fiveDestroyed
+	cmp blocksDestroyed, 6
+	je sixDestroyed
+	add score, 80
+	jmp RemoveBomb
+	twoDestroyed:
+	add score, 5
+	jmp RemoveBomb
+	threeDestroyed:
+	add score, 10
+	jmp RemoveBomb
+	fourDestroyed:
+	add score, 25
 
 	RemoveBomb:
 	; Removes bomb from map
