@@ -706,6 +706,7 @@ RevealExit:
 	; Replace special block with exit tile
 	INVOKE UpdateTile, eax, EXIT_TILE
 	inc blocksDestroyed
+	add score,10
 	
 	;Draw revealed exit
 	INVOKE DrawSingleTile, blastX, blastY, EXIT_TILE
@@ -816,7 +817,7 @@ Explode PROC
 
 	; Checks if the user has a power-up, if not, jumps to the regular code, otherwise does four more explosion checks
 	cmp power,1
-	jne RemoveBomb
+	jne additionalScore
 
 	; Check tile top right of bomb
 	movzx eax, bombX
@@ -881,6 +882,7 @@ Explode PROC
 	movzx ebx, bombX
 	add eax, ebx
 
+	additionalScore:
 	; There's probably a better way of doing this, this code adds extra points for destroy more blocks with a single bomb
 	cmp blocksDestroyed, 1
 	jbe RemoveBomb
@@ -894,7 +896,7 @@ Explode PROC
 	je fiveDestroyed
 	cmp blocksDestroyed, 6
 	je sixDestroyed
-	add score, 80
+	add score, 100
 	jmp RemoveBomb
 	twoDestroyed:
 	add score, 5
@@ -904,6 +906,12 @@ Explode PROC
 	jmp RemoveBomb
 	fourDestroyed:
 	add score, 25
+	jmp RemoveBomb
+	fiveDestroyed:
+	add score, 50
+	jmp RemoveBomb
+	sixDestroyed:
+	add score, 75
 
 	RemoveBomb:
 	; Removes bomb from map
