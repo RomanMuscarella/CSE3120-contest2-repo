@@ -121,6 +121,10 @@ CheckFinish:
     call GetMseconds
     sub eax, gameStartTime
 
+    cmp power, 0
+    je calcTime
+    dec power
+    calcTime:
     ; Calculate the remaining time
     cmp eax, LEVEL_TIME
     jae TimeExpired

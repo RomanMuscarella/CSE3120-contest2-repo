@@ -133,7 +133,7 @@ Up:
 
 	cmp dl, POWER_UP
 	jne finishCheckUp
-	mov power, 1
+	mov power, 20
 	je ContinueMoveUp
 
 	finishCheckUp:
@@ -222,7 +222,7 @@ Left:
 
 	cmp dl, POWER_UP
 	jne finishCheckLeft
-	mov power, 1
+	mov power, 20
 	je ContinueMoveLeft
 
 	finishCheckLeft:
@@ -308,7 +308,7 @@ Down:
 
 	cmp dl, POWER_UP
 	jne finishCheckDown
-	mov power, 1
+	mov power, 20
 	je ContinueMoveDown
 
 	finishCheckDown:
@@ -393,7 +393,7 @@ Right:
 
 	cmp dl, POWER_UP
 	jne finishCheckRight
-	mov power, 1
+	mov power, 20
 	je ContinueMoveRight
 
 	finishCheckRight:
@@ -816,8 +816,8 @@ Explode PROC
 
 
 	; Checks if the user has a power-up, if not, jumps to the regular code, otherwise does four more explosion checks
-	cmp power,1
-	jne additionalScore
+	cmp power,0
+	je additionalScore
 
 	; Check tile top right of bomb
 	movzx eax, bombX
