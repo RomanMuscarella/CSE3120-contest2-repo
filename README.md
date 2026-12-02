@@ -23,7 +23,7 @@ This project is a Bomberman-inspired game developed using **x86 Assembly (MASM)*
 1. Start a new game to generate a random map.
 2. Navigate through the map using WASD and your helpful BOMBS.
 3. Place bombs next to destructible blocks to clear paths.
-4. Some blocks contain power ups, allowing your bombs to destroy more blocks.
+4. Some blocks contain power ups, allowing your next five bombs to destroy more blocks.
 5. More points are awarded for efficiency, try destroying as many blocks at once with one bomb and finishing quickly
 5. Bombs explode after a set amount of time.
 6. Find and destroy the secret block to reveal the hidden exit.

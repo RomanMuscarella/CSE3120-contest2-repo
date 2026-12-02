@@ -133,7 +133,7 @@ Up:
 
 	cmp dl, POWER_UP
 	jne finishCheckUp
-	mov power, 5
+	add power, 5
 	je ContinueMoveUp
 
 	finishCheckUp:
@@ -222,7 +222,7 @@ Left:
 
 	cmp dl, POWER_UP
 	jne finishCheckLeft
-	mov power, 5
+	add power, 5
 	je ContinueMoveLeft
 
 	finishCheckLeft:
@@ -308,7 +308,7 @@ Down:
 
 	cmp dl, POWER_UP
 	jne finishCheckDown
-	mov power, 5
+	add power, 5
 	je ContinueMoveDown
 
 	finishCheckDown:
@@ -393,7 +393,7 @@ Right:
 
 	cmp dl, POWER_UP
 	jne finishCheckRight
-	mov power, 5
+	add power, 5
 	je ContinueMoveRight
 
 	finishCheckRight:
