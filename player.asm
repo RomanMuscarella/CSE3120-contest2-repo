@@ -10,6 +10,7 @@ bombX BYTE 0
 bombY BYTE 0
 activeBomb BYTE 0
 
+blocksDestroyed BYTE 0
 
 bombStartTime DWORD 0
 
@@ -704,7 +705,7 @@ RevealExit:
 
 	; Replace special block with exit tile
 	INVOKE UpdateTile, eax, EXIT_TILE
-
+	inc blocksDestroyed
 	
 	;Draw revealed exit
 	INVOKE DrawSingleTile, blastX, blastY, EXIT_TILE
@@ -716,6 +717,7 @@ RevealExit:
 DestroyBlock:
 
 	; Generates a random number between 0 and 200 to determine if the destroyed block will drop a power-up
+	inc blocksDestroyed
 	push eax
 	mov eax, 100
 	call RandomRange
@@ -731,7 +733,7 @@ DestroyBlock:
 
 	; Updates block appearance on the screen
 	INVOKE DrawSingleTile, blastX, blastY, BLAST
-	mov eax, 100
+	mov eax, 50
 	call Delay
 	INVOKE DrawSingleTile, blastX, blastY, EMPTY
 	jmp ExplodeDone
@@ -879,9 +881,22 @@ Explode PROC
 	movzx ebx, bombX
 	add eax, ebx
 
+	; There's probably a better way of doing this, this code adds extra points for destroy more blocks with a single bomb
+	cmp blocksDestroyed, 1
+	; jbe RemoveBomb
+	cmp blocksDestroyed, 2
+	; je twoDestroyed
+	cmp blocksDestroyed, 3
+	; je threeDestroyed
+	cmp blocksDestroyed, 4
+	; je fourDestroyed
+	cmp blocksDestroyed, 5
+	; je fiveDestroyed
+
 	RemoveBomb:
 	; Removes bomb from map
 	INVOKE UpdateTile, eax, EMPTY
+	mov blocksDestroyed, 0
 
 
 	; Redraws the bomb tile as empty
