@@ -504,8 +504,34 @@ DrawSingleTile ENDP
 PUBLIC InitEnemy
 
 InitEnemy PROC
-    mov enemyActive, 0
-    ret
+
+	push ebx
+
+	mov enemyActive, 0
+
+	mov eax, MAP_WIDTH-2
+	call RandomRange
+	inc eax
+	mov ebx, eax
+
+	mov eax, MAP_HEIGHT-2
+	call RandomRange
+	inc eax
+	mov enemyY, al
+
+	imul eax, MAP_WIDTH
+	add eax, ebx
+
+	cmp map[eax], EMPTY
+	; jne EnemyDone
+
+	mov enemyX, bl
+	mov enemyActive, 1
+
+	ret
+
+
+
 InitEnemy ENDP
 
 
