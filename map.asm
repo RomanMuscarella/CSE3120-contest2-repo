@@ -575,7 +575,7 @@ MoveEnemy PROC
 	add eax, ebx
 
 	cmp map[eax], EMPTY
-	jne MoveDone
+	jne MoveComplete
 
 	xor edx, edx
 	mov ebx, MAP_WIDTH
@@ -583,7 +583,8 @@ MoveEnemy PROC
 	mov enemyY, al
 	mov enemyX, dl
 
-MoveDone:
+MoveComplete:
+
 	popad
 	ret
 
