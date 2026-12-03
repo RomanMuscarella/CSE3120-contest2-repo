@@ -714,6 +714,30 @@ ExploreLeftDone:
 
 Explore ENDP
 
+EnemyPath PROC
+
+
+    pushad
+
+    call InitPathSearch
+
+    movzx eax, yPos
+    imul eax, MAP_WIDTH
+    movzx ebx, xPos
+    add eax, ebx
+    mov pathTarget, eax
+
+    mov pathRes, -1
+
+    popad
+
+
+
+    ret
+
+
+EnemyPath ENDP
+
 PUBLIC MoveEnemy
 
 MoveEnemy PROC
