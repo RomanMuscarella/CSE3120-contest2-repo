@@ -564,9 +564,31 @@ MoveEnemy PROC
 	cmp enemyActive, 1
 	jne MoveComplete
 
-	mov eax, 4
-	call RandomRange
-	mov ebx, enemyDir[eax*4]
+	movzx eax, enemyX
+	movzx edx, xPos
+	cmp eax, edx
+	je EnemyChaseUpDown
+	ja EnemyChaseLeft
+	mov ebx, 1
+	jmp EnemyDirectionC
+
+EnemyChaseLeft:
+	mov ebx, -1
+	jmp EnemyDirectionC
+
+EnemyChaseUpDown:
+	movzx eax, enemyY
+	movzx edx, yPos
+	cmp eax, edx
+	je MoveComplete
+	ja EnemyChaseUp
+	mov ebx, MAP_WIDTH
+	jmp EnemyDirectionC
+
+EnemyChaseUp:
+	mov ebx, -MAP_WIDTH
+
+EnemyDirectionC:
 
 	movzx eax, enemyY
 	imul eax, MAP_WIDTH
