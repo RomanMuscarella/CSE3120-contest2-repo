@@ -712,6 +712,10 @@ ExploreLeftAdd:
 
 ExploreLeftDone:
 
+	popad
+
+	ret
+
 Explore ENDP
 
 EnemyPath PROC
@@ -729,12 +733,31 @@ EnemyPath PROC
 
     mov pathRes, -1
 
+SearchLoop:
+    mov eax, pathH
+    cmp eax, pathT
+    jae SearchDone
+
+    mov esi, pathQ[eax*4]
+    inc pathH
+
+    cmp esi, pathTarget
+    je PathFound
+
+    mov eax, esi
+    call Explore
+    jmp SearchLoop
+
+PathFound:
+    mov eax, pathFirstStep[esi*4]
+    mov pathRes, eax
+
+SearchDone:
+
     popad
 
 
-
     ret
-
 
 EnemyPath ENDP
 
@@ -759,9 +782,20 @@ MoveEnemy PROC
 
 EnemyMoveCheck:
 
-	movzx eax, enemyX
-	movzx edx, xPos
-	cmp eax, edx
+	call EnemyPath
+
+	cmp pathRes, -1
+	je MoveComplete
+
+	movzx eax, enemyY
+	imul eax, MAP_WIDTH
+	movzx ebx, enemyX
+	add eax, ebx
+
+	mov edx, pathRes
+	sub edx, eax
+	mov ebx, edx
+
 	je EnemyChaseUpDown
 	ja EnemyChaseLeft
 	mov ebx, 1
