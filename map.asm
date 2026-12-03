@@ -674,7 +674,23 @@ ExploreRightAdd:
     call AddPathN
 
 ExploreRightDone:
-    popad
+
+; now that I have two directions done this actually becomes easy for two seconds
+
+    mov eax, esi
+    add eax, MAP_WIDTH
+    cmp eax, MAP_WIDTH * MAP_HEIGHT
+    jae ExploreDownDone
+
+    mov ebx, pathFirstStep[esi*4]
+    cmp ebx, -1
+    jne ExploreDownAdd
+    mov ebx, eax
+
+ExploreDownAdd:
+    call AddPathN
+
+ExploreDownDone:
     ret
 
 Explore ENDP
