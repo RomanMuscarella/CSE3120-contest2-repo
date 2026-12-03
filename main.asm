@@ -117,6 +117,8 @@ CheckFinish:
 
      call ProcessTurn
 
+     call MoveEnemy
+
     ; Calculate time in ms
     call GetMseconds
     sub eax, gameStartTime

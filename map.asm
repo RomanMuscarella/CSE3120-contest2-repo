@@ -577,11 +577,22 @@ MoveEnemy PROC
 	cmp map[eax], EMPTY
 	jne MoveComplete
 
+	push eax
+
+	movzx eax, enemyX
+	movzx edx, enemyY
+	INVOKE DrawSingleTile, eax, edx, EMPTY
+
+	pop eax
 	xor edx, edx
-	mov ebx, MAP_WIDTH
-	div ebx
-	mov enemyY, al
-	mov enemyX, dl
+    mov ebx, MAP_WIDTH
+    div ebx
+    mov enemyY, al
+    mov enemyX, dl
+
+    movzx eax, enemyX
+    movzx edx, enemyY
+    INVOKE DrawSingleTile, eax, edx, 'E'
 
 MoveComplete:
 

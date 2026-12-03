@@ -40,3 +40,4 @@ ProcessTurn PROTO
 ResetBombState PROTO
 Beep PROTO, dwFreq:DWORD, dwDuration:DWORD
 InitEnemy PROTO
+MoveEnemy PROTO
