@@ -523,14 +523,16 @@ InitEnemy PROC
 	add eax, ebx
 
 	cmp map[eax], EMPTY
-	; jne EnemyDone
+	jne EnemyDone
 
 	mov enemyX, bl
 	mov enemyActive, 1
 
+EnemyDone:
+	
+	pop ebx
+
 	ret
-
-
 
 InitEnemy ENDP
 
