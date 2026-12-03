@@ -162,6 +162,10 @@ DisplayMap PROC
 	push ebx
 	push edi
 
+
+	mov dh, 0
+	mov dl, 0
+	Call Gotoxy
 	; ESI points to the start of the map array
 	mov esi, OFFSET map
 

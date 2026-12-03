@@ -28,7 +28,7 @@ PUBLIC ProcessTurn
 PUBLIC ResetBombState
 
 
-ResetBombState PROC
+ResetBombState PROCpe
 
 	mov bombDirectionCheck, 0
 	mov activeBomb, 0
