@@ -570,6 +570,7 @@ InitEnemy ENDP
 InitPathSearch PROC
 
 	; Queue of doom and despair
+	; Most of the code for the queue was found as an example of how to implement one in assembly, I still had to tweak a lot in order to fix it for this program
 
     pushad
 
@@ -590,6 +591,7 @@ InitPathSearch PROC
 
     mov pathQ[0], eax
     mov pathVisited[eax], 1
+	mov pathFirstStep[eax*4], -1
 
     mov pathT, 1
 
@@ -629,6 +631,33 @@ NeighborDone:
 
 AddPathN ENDP
 
+Explore PROC
+	
+	pushad
+
+    mov esi, eax
+
+    cmp esi, MAP_WIDTH
+    jb ExploreUpDone
+
+    mov eax, esi
+    sub eax, MAP_WIDTH
+    mov ebx, pathFirstStep[esi*4]
+    cmp ebx, -1
+    jne ExploreUpAdd
+    mov ebx, eax
+
+ExploreUpAdd:
+
+    call AddPathN
+
+ExploreUpDone:
+
+
+    popad
+    ret
+
+Explore ENDP
 
 PUBLIC MoveEnemy
 

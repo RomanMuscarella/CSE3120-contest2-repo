@@ -43,3 +43,4 @@ InitEnemy PROTO
 MoveEnemy PROTO
 InitPathSearch PROTO
 AddPathN PROTO
+Explore PROTO
