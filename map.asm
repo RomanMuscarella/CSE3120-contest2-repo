@@ -574,7 +574,18 @@ MoveEnemy PROC
 	;add eax, esi
 	;add eax, ebx
 
-	;ret
+	cmp map[eax], EMPTY
+	jne MoveDone
+
+	xor edx, edx
+	mov ebx, MAP_WIDTH
+	div ebx
+	mov enemyY, al
+	mov enemyX, dl
+
+MoveDone:
+	popad
+	ret
 
 MoveEnemy ENDP
 
