@@ -632,6 +632,11 @@ NeighborDone:
 AddPathN ENDP
 
 Explore PROC
+
+; recieves map index in eax
+; checks tile above
+; adds to q
+; barbecue sauce
 	
 	pushad
 
@@ -652,8 +657,23 @@ ExploreUpAdd:
     call AddPathN
 
 ExploreUpDone:
+    mov eax, esi
+    xor edx, edx
+    mov ecx, MAP_WIDTH
+    div ecx
+    cmp edx, MAP_WIDTH-1
+    je ExploreRightDone
 
+    lea eax, [esi+1]
+    mov ebx, pathFirstStep[esi*4]
+    cmp ebx, -1
+    jne ExploreRightAdd
+    mov ebx, eax
 
+ExploreRightAdd:
+    call AddPathN
+
+ExploreRightDone:
     popad
     ret
 
