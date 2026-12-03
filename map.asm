@@ -311,6 +311,17 @@ DrawTile:
 	pop ebx
 	pop esi
 
+	cmp enemyActive, 1
+	jne NoEnemyD
+
+	movzx eax, enemyX
+	movzx ebx, enemyY
+	INVOKE DrawSingleTile, eax, ebx, 'E'
+
+NoEnemyD:
+
+
+
 
 	ret
 
@@ -370,6 +381,9 @@ DrawSingleTile PROC, tileX:DWORD, tileY:DWORD, tileChar:DWORD
 	cmp tileChar, 'B'
 	je TileBomb
 
+	cmp tileChar, 'E'
+	je TileEnemy
+
 	cmp tileChar, POWER_UP
 	je TilePowerUp
 
@@ -416,6 +430,10 @@ TileBomb:
 
 
 	mov eax, 00h
+	jmp TileDraw
+
+TileEnemy:
+	mov eax, 01h
 	jmp TileDraw
 
 TileBlast:
