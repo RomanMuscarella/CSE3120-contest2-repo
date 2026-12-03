@@ -23,8 +23,8 @@ pathVisited BYTE (MAP_WIDTH * MAP_HEIGHT) DUP(0)
 pathQ DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 pathFirstStep DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 
-pathHead DWORD 0
-pathTail DWORD 0
+pathH DWORD 0
+pathT DWORD 0
 
 
 
@@ -565,6 +565,38 @@ EnemyDone:
 	ret
 
 InitEnemy ENDP
+
+
+InitPathSearch PROC
+
+	; Queue of doom and despair
+
+    pushad
+
+    mov pathH, 0
+    mov pathT, 0
+
+    mov ecx, MAP_WIDTH * MAP_HEIGHT
+    mov edi, OFFSET pathVisited
+    mov al, 0
+	; First time I remember using STOSB
+	; edit: it blew up
+    rep stosb
+
+    movzx eax, enemyY
+    imul eax, MAP_WIDTH
+    movzx ebx, enemyX
+    add eax, ebx
+
+    mov pathQ[0], eax
+    mov pathVisited[eax], 1
+
+    mov pathT, 1
+
+    popad
+    ret
+InitPathSearch ENDP
+
 
 PUBLIC MoveEnemy
 
