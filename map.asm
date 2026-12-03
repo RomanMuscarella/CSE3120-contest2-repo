@@ -146,8 +146,9 @@ PlaceSpecialBlock:
 	imul eax, MAP_WIDTH
 	add eax, specialX
 
-
 	mov BYTE PTR map[eax], SPECIAL_BLOCK
+
+	call InitEnemy
 
 
 	pop esi
