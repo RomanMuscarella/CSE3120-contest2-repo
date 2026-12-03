@@ -560,19 +560,19 @@ PUBLIC MoveEnemy
 
 MoveEnemy PROC
 
-	;push ad
-	;cmp enemyActive, 1
-	;jne MoveComplete
+	pushad
+	cmp enemyActive, 1
+	jne MoveComplete
 
-	;mov eax, 4
-	;call RandomRange
-	;mov ebx, enemyDir[eax*4]
+	mov eax, 4
+	call RandomRange
+	mov ebx, enemyDir[eax*4]
 
-	;movzx eax, enemyY
-	;imul eax, MAP_WIDTH
-	;movzx esi, enemyX
-	;add eax, esi
-	;add eax, ebx
+	movzx eax, enemyY
+	imul eax, MAP_WIDTH
+	movzx esi, enemyX
+	add eax, esi
+	add eax, ebx
 
 	cmp map[eax], EMPTY
 	jne MoveDone
