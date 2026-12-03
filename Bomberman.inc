@@ -26,6 +26,9 @@ EXTERNDEF map : BYTE
 EXTERNDEF finish : BYTE
 EXTERNDEF score : WORD
 EXTERNDEF power : BYTE
+EXTERNDEF enemyX : BYTE
+EXTERNDEF enemyY : BYTE
+
 
 ; Procedures used by multiple files
 GenMap PROTO
@@ -36,3 +39,4 @@ DrawSingleTile PROTO, tileX:DWORD, tileY:DWORD, tileChar:DWORD
 ProcessTurn PROTO
 ResetBombState PROTO
 Beep PROTO, dwFreq:DWORD, dwDuration:DWORD
+InitEnemy PROTO

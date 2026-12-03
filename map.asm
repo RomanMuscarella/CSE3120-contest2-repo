@@ -11,6 +11,12 @@ rowS DWORD ?
 specialX DWORD ?
 specialY DWORD ?
 
+
+enemyX BYTE 0
+enemyY BYTE 0
+enemyActive BYTE 0
+
+
 ; Access shared variables from main
 EXTERN map : BYTE
 EXTERN xPos : BYTE
@@ -493,6 +499,15 @@ Drawb:
 	ret 
 
 DrawSingleTile ENDP
+
+
+PUBLIC InitEnemy
+
+InitEnemy PROC
+    mov enemyActive, 0
+    ret
+InitEnemy ENDP
+
 
 
 END
