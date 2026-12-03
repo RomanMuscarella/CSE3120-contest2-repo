@@ -792,32 +792,8 @@ EnemyMoveCheck:
 	movzx ebx, enemyX
 	add eax, ebx
 
-	mov edx, pathRes
-	sub edx, eax
-	mov ebx, edx
-
-	je EnemyChaseUpDown
-	ja EnemyChaseLeft
-	mov ebx, 1
-	jmp EnemyDirectionC
-
-EnemyChaseLeft:
-	mov ebx, -1
-	jmp EnemyDirectionC
-
-EnemyChaseUpDown:
-	movzx eax, enemyY
-	movzx edx, yPos
-	cmp eax, edx
-	je MoveComplete
-	ja EnemyChaseUp
-	mov ebx, MAP_WIDTH
-	jmp EnemyDirectionC
-
-EnemyChaseUp:
-	mov ebx, -MAP_WIDTH
-
-EnemyDirectionC:
+	mov ebx, pathRes
+	sub ebx, eax
 
 	movzx eax, enemyY
 	imul eax, MAP_WIDTH
