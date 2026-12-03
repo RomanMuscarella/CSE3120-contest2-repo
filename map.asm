@@ -564,6 +564,19 @@ MoveEnemy PROC
 	cmp enemyActive, 1
 	jne MoveComplete
 
+	mov al, xPos
+	cmp al, enemyX
+	jne EnemyMoveCheck
+
+	mov al, yPos
+	cmp al, enemyY
+	jne EnemyMoveCheck
+
+	mov finish, 1
+	jmp MoveComplete
+
+EnemyMoveCheck:
+
 	movzx eax, enemyX
 	movzx edx, xPos
 	cmp eax, edx
