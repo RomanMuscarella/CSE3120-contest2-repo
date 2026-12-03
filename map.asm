@@ -16,6 +16,7 @@ enemyX BYTE 0
 enemyY BYTE 0
 enemyActive BYTE 0
 
+enemyDir DWORD -MAP_WIDTH, MAP_WIDTH, -1, 1
 
 ; Access shared variables from main
 EXTERN map : BYTE
@@ -555,6 +556,8 @@ EnemyDone:
 
 InitEnemy ENDP
 
+PUBLIC MoveEnemy
 
+MoveEnemy ENDP
 
 END
