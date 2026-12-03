@@ -18,6 +18,11 @@ enemyActive BYTE 0
 
 enemyDir DWORD -MAP_WIDTH, MAP_WIDTH, -1, 1
 
+;Enemy pathfinding (BFS) Dear God I made BFS in assembly Dr Chan would be so proud of me
+pathVisited BYTE (MAP_WIDTH * MAP_HEIGHT) DUP(0)
+pathQ DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
+pathFirstStep DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
+
 ; Access shared variables from main
 EXTERN map : BYTE
 EXTERN xPos : BYTE
