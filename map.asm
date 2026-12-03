@@ -572,7 +572,25 @@ MoveEnemy PROC
 	imul eax, MAP_WIDTH
 	movzx esi, enemyX
 	add eax, esi
+
 	add eax, ebx
+
+	;check if enemy is hitting p
+
+	push eax
+	movzx edi, xPos
+	movzx edx, yPos
+	imul edx, MAP_WIDTH
+	add edi, edx
+	pop eax
+
+	cmp eax, edi
+	jne CheckEnemyTile
+
+	mov finish, 1
+	jmp MoveComplete
+
+CheckEnemyTile:
 
 	cmp map[eax], EMPTY
 	jne MoveComplete
