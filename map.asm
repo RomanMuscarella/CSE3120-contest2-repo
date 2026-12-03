@@ -597,6 +597,38 @@ InitPathSearch PROC
     ret
 InitPathSearch ENDP
 
+AddPathN PROC
+
+    pushad
+
+    cmp pathVisited[eax], 1
+    je NeighborDone
+
+    cmp map[eax], EMPTY
+    je NeighborValid
+
+
+    cmp map[eax], PLAYER
+    jne NeighborDone
+
+NeighborValid:
+
+
+    mov pathVisited[eax], 1
+    mov ecx, pathT
+    mov pathQ[ecx*4], eax
+
+    mov pathFirstStep[eax*4], ebx
+    inc pathT
+
+NeighborDone:
+
+
+    popad
+    ret
+
+AddPathN ENDP
+
 
 PUBLIC MoveEnemy
 

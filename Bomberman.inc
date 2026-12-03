@@ -42,3 +42,4 @@ Beep PROTO, dwFreq:DWORD, dwDuration:DWORD
 InitEnemy PROTO
 MoveEnemy PROTO
 InitPathSearch PROTO
+AddPathN PROTO
