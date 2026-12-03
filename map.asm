@@ -23,6 +23,11 @@ pathVisited BYTE (MAP_WIDTH * MAP_HEIGHT) DUP(0)
 pathQ DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 pathFirstStep DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 
+pathHead DWORD 0
+pathTail DWORD 0
+
+
+
 ; Access shared variables from main
 EXTERN map : BYTE
 EXTERN xPos : BYTE
