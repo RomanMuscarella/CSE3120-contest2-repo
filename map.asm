@@ -26,6 +26,8 @@ pathFirstStep DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
 pathH DWORD 0
 pathT DWORD 0
 
+pathTarget DWORD 0
+pathRes DWORD -1
 
 
 ; Access shared variables from main
