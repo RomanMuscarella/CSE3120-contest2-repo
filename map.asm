@@ -691,7 +691,24 @@ ExploreDownAdd:
     call AddPathN
 
 ExploreDownDone:
-    ret
+   
+    mov eax, esi
+    xor edx, edx
+    mov ecx, MAP_WIDTH
+    div ecx
+    cmp edx, 0
+    je ExploreLeftDone
+
+    lea eax, [esi-1]
+    mov ebx, pathFirstStep[esi*4]
+    cmp ebx, -1
+    jne ExploreLeftAdd
+    mov ebx, eax
+
+ExploreLeftAdd:
+    call AddPathN
+
+ExploreLeftDone:
 
 Explore ENDP
 
