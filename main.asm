@@ -111,11 +111,11 @@ Game:
     cmp al, 1
     jne CheckFinish
 
-  
+   call ProcessTurn
 
 CheckFinish:
 
-     call ProcessTurn
+     ; call ProcessTurn
 
      call MoveEnemy
 

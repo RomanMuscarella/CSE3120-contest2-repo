@@ -18,6 +18,8 @@ enemyActive BYTE 0
 
 enemyDir DWORD -MAP_WIDTH, MAP_WIDTH, -1, 1
 
+enemyLastMove DWORD 0
+
 ;Enemy pathfinding (BFS) Dear God I made BFS in assembly Dr Chan would be so proud of me
 pathVisited BYTE (MAP_WIDTH * MAP_HEIGHT) DUP(0)
 pathQ DWORD (MAP_WIDTH * MAP_HEIGHT) DUP(?)
@@ -537,6 +539,9 @@ PUBLIC InitEnemy
 
 InitEnemy PROC
 
+	call GetMseconds
+	mov enemyLastMove, eax
+
 	push ebx
 
 	mov enemyActive, 0
@@ -782,7 +787,15 @@ MoveEnemy PROC
 
 EnemyMoveCheck:
 
-	call EnemyPath
+	call GetMseconds
+    mov edx, eax
+    sub eax, enemyLastMove
+    cmp eax, 500
+    jb MoveComplete
+
+    mov enemyLastMove, edx
+
+    call EnemyPath
 
 	cmp pathRes, -1
 	je MoveComplete
